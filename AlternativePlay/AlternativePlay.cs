@@ -1,9 +1,8 @@
 ﻿using AlternativePlay.Installers;
-using AlternativePlay.Models;
 using HarmonyLib;
 using IPA;
+using SiraUtil.Zenject;
 using System.Reflection;
-using Zenject;
 
 namespace AlternativePlay
 {
@@ -15,11 +14,13 @@ namespace AlternativePlay
         public static IPA.Logging.Logger Logger { get; private set; }
 
         [Init]
-        public AlternativePlay(IPA.Logging.Logger logger)
+        public AlternativePlay(IPA.Logging.Logger logger, Zenjector zenjector)
         {
             AlternativePlay.Logger = logger;
-            ProjectContext.Instance.Container.Install<AlternativePlayInstaller>();
-            ProjectContext.Instance.Container.Resolve<Configuration>().LoadConfiguration();
+
+            // Touching ProjectContext.Instance here creates the project context before SiraUtil has hooked it,
+            // which leaves out SiraUtil's own bindings and hangs the game on startup. Let SiraUtil install us instead.
+            zenjector.Install<AlternativePlayInstaller>(Location.App);
         }
 
         [OnStart]

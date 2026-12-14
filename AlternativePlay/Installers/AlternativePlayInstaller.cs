@@ -9,6 +9,7 @@ namespace AlternativePlay.Installers
         public override void InstallBindings()
         {
             var configuration = new Configuration();
+            configuration.LoadConfiguration();
             this.Container.Bind<Configuration>().FromInstance(configuration);
             this.Container.Bind<OpenVRManager>().AsSingle().NonLazy();
             this.Container.Bind<TrackedDeviceManager>().AsSingle().NonLazy();

@@ -71,6 +71,10 @@
       <HintPath>$(GameDirPath)Plugins\BSML.dll</HintPath>
       <Private>False</Private>
     </Reference>
+    <Reference Include="SiraUtil">
+      <HintPath>$(GameDirPath)Plugins\SiraUtil.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
     <Reference Include="BS_Utils">
       <HintPath>$(GameDirPath)Plugins\BS_Utils.dll</HintPath>
       <Private>False</Private>
