@@ -3,11 +3,11 @@
   "author": "KevinKylon",
   "description": "Darth Maul, Spear and new game play styles and modifiers for Beat Saber",
   "features": [],
-  "gameVersion": "1.40.4",
+  "gameVersion": "1.46.0",
   "icon": "AlternativePlay.Public.DarthMaulColor.png",
   "id": "AlternativePlay",
   "name": "AlternativePlay",
-  "version": "0.9.1",
+  "version": "0.9.1+modpack.1",
   "dependsOn": {
     "BeatSaberMarkupLanguage": "^1.12.5",
     "BS Utils": "^1.14.2",
