@@ -18,7 +18,8 @@ namespace AlternativePlay.Models
 
             if (error != EVRInitError.None)
             {
-                AlternativePlay.Logger.Error($"Unable to initialize OpenVR with error: {error.ToString()}");
+                this.System = null;
+                AlternativePlay.Logger.Warn($"OpenVR is not available ({error}). Trackers are disabled and controllers are read through Unity XR instead.");
             }
         }
     }

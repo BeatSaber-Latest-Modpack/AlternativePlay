@@ -2,6 +2,7 @@
 using System.Linq;
 using System.Text;
 using UnityEngine;
+using UnityEngine.XR;
 using Valve.VR;
 using Zenject;
 using static Valve.VR.IVRSystem;
@@ -86,6 +87,8 @@ namespace AlternativePlay.Models
         /// </remarks>
         public void PollTrackedDevices()
         {
+            if (this.openVRManager.System == null) { return; }
+
             const float minPredictionSeconds = 0.0f;
             const float maxPredictionSeconds = 0.1f;
             const float predictionBiasSeconds = 0.0225f;
@@ -144,6 +147,8 @@ namespace AlternativePlay.Models
 
         public Pose? GetPoseFromLeftController()
         {
+            if (this.openVRManager.System == null) { return GetPoseFromXRNode(XRNode.LeftHand); }
+
             uint index = this.openVRManager.System.GetTrackedDeviceIndexForControllerRole(ETrackedControllerRole.LeftHand);
             var device = this.TrackedDevices.ElementAtOrDefault((int)index);
 
@@ -154,12 +159,31 @@ namespace AlternativePlay.Models
 
         public Pose? GetPoseFromRightController()
         {
+            if (this.openVRManager.System == null) { return GetPoseFromXRNode(XRNode.RightHand); }
+
             uint index = this.openVRManager.System.GetTrackedDeviceIndexForControllerRole(ETrackedControllerRole.RightHand);
             var device = this.TrackedDevices.ElementAtOrDefault((int)index);
 
             if (device == null) { return null; }
 
             return device.Pose;
+        }
+
+        /// <summary>
+        /// Gets the tracking space pose of a controller through Unity XR.  Used when OpenVR is not
+        /// available, e.g. when the game runs on the Oculus OpenXR runtime without SteamVR.
+        /// </summary>
+        private static Pose? GetPoseFromXRNode(XRNode node)
+        {
+            InputDevice device = InputDevices.GetDeviceAtXRNode(node);
+            if (!device.isValid ||
+                !device.TryGetFeatureValue(CommonUsages.devicePosition, out Vector3 position) ||
+                !device.TryGetFeatureValue(CommonUsages.deviceRotation, out Quaternion rotation))
+            {
+                return null;
+            }
+
+            return new Pose(position, rotation);
         }
 
         /// <summary>
