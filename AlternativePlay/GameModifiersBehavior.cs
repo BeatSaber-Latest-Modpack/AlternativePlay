@@ -92,6 +92,7 @@ namespace AlternativePlay
                 undesiredNoteType = useLeft ? ColorType.ColorB : ColorType.ColorA;
             }
 
+            HarmonyPatches.BeatmapDataLoaderPatch.NotesChanged = true;
             this.TransformNotes(beatmapData, undesiredNoteType);
             this.TransformSliders(beatmapData, undesiredNoteType);
 
