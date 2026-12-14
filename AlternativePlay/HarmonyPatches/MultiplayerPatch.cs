@@ -29,6 +29,7 @@ namespace AlternativePlay.HarmonyPatches
         private static void Prefix()
         {
             multiplayerSaberManager = null;
+            MultiplayerSyncStateManagerPatch.ClearSaberPoses();
         }
     }
 
@@ -37,25 +38,42 @@ namespace AlternativePlay.HarmonyPatches
     {
         private static PoseSerializable _leftSaber = new PoseSerializable();
         private static PoseSerializable _rightSaber = new PoseSerializable();
+        private static bool _hasLeftSaber;
+        private static bool _hasRightSaber;
+
         private static void Prefix(LocalMultiplayerSyncState<NodePoseSyncState, NodePoseSyncState.NodePose, PoseSerializable> ____localState)
         {
-            if (_leftSaber.position != Vector3.zero && _rightSaber.position != Vector3.zero)
-            {
-                ____localState[NodePoseSyncState.NodePose.LeftController] = _leftSaber;
-                ____localState[NodePoseSyncState.NodePose.RightController] = _rightSaber;
-            }
+            // Only send our saber poses while we are in a multiplayer level and moving the sabers ourselves.
+            // Otherwise (lobby, or a mode that leaves the sabers alone) the game's own controller poses are sent.
+            if (____localState == null || MultiplayerLocalActivePlayerGameplayManagerPatch.multiplayerSaberManager == null) { return; }
+
+            if (_hasLeftSaber) { ____localState[NodePoseSyncState.NodePose.LeftController] = _leftSaber; }
+            if (_hasRightSaber) { ____localState[NodePoseSyncState.NodePose.RightController] = _rightSaber; }
         }
 
         internal static void SetMultiplayerLeftSaberPose(Pose leftSaberPose)
         {
             _leftSaber.position = leftSaberPose.position;
             _leftSaber.rotation = leftSaberPose.rotation;
+            _hasLeftSaber = true;
         }
 
         internal static void SetMultiplayerRightSaberPose(Pose rightSaberPose)
         {
             _rightSaber.position = rightSaberPose.position;
             _rightSaber.rotation = rightSaberPose.rotation;
+            _hasRightSaber = true;
+        }
+
+        /// <summary>
+        /// Forgets the saved saber poses so they are not sent after the multiplayer level ends
+        /// </summary>
+        internal static void ClearSaberPoses()
+        {
+            _leftSaber = new PoseSerializable();
+            _rightSaber = new PoseSerializable();
+            _hasLeftSaber = false;
+            _hasRightSaber = false;
         }
     }
 
