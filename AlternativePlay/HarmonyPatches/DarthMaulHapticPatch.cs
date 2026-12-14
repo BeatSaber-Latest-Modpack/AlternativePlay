@@ -1,4 +1,5 @@
 ﻿using AlternativePlay.Models;
+using BeatSaber.Haptics;
 using HarmonyLib;
 using UnityEngine.XR;
 

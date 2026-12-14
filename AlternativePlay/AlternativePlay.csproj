@@ -39,6 +39,14 @@
     <Reference Include="BeatSaber.GameSettings">
       <HintPath>$(GameDirPath)Beat Saber_Data\Managed\BeatSaber.GameSettings.dll</HintPath>
     </Reference>
+    <Reference Include="BeatSaber.Haptics">
+      <HintPath>$(GameDirPath)Beat Saber_Data\Managed\BeatSaber.Haptics.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="BeatSaber.Multiplayer.Core">
+      <HintPath>$(GameDirPath)Beat Saber_Data\Managed\BeatSaber.Multiplayer.Core.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
     <Reference Include="BeatSaber.Settings">
       <HintPath>$(GameDirPath)Beat Saber_Data\Managed\BeatSaber.Settings.dll</HintPath>
     </Reference>
@@ -115,8 +123,9 @@
     <Reference Include="Unity.Mathematics">
       <HintPath>$(GameDirPath)Beat Saber_Data\Managed\Unity.Mathematics.dll</HintPath>
     </Reference>
-    <Reference Include="Unity.XR.OpenVR">
-      <HintPath>$(GameDirPath)Libs\OpenVR\Unity.XR.OpenVR.dll</HintPath>
+    <Reference Include="OpenVR">
+      <HintPath>$(GameDirPath)Libs\OpenVR.dll</HintPath>
+      <Private>False</Private>
     </Reference>
     <Reference Include="UnityEngine.AssetBundleModule, Version=0.0.0.0, Culture=neutral, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>

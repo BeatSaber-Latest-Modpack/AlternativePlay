@@ -53,9 +53,6 @@ namespace AlternativePlay
         /// </summary>
         private bool IsTransformNecessary()
         {
-            const string NoArrowsModeName = "NoArrows";
-            const string OneSaberModeName = "OneSaber";
-
             // Return no transform if no option is selected
             if (!(this.configuration.Current.NoArrows || this.configuration.Current.OneColor || this.configuration.Current.RemoveOtherSaber || this.configuration.Current.NoArrowsRandom || this.configuration.Current.NoSliders)) { return false; } 
 
@@ -63,15 +60,15 @@ namespace AlternativePlay
             bool AreOnlyNoArrowsOptionsSelected() { return (this.configuration.Current.NoArrows || this.configuration.Current.NoArrowsRandom) && !this.configuration.Current.OneColor; }
 
             // Check for map modes that already reproduce our game mode
-            string serializedName = this.beatmapKey.beatmapCharacteristic.serializedName;
+            BeatmapCharacteristic characteristic = this.beatmapKey.characteristic;
 
-            if (serializedName == OneSaberModeName && IsOnlyOneColorSelected())
+            if (characteristic == BeatmapCharacteristic.OneSaber && IsOnlyOneColorSelected())
             {
                 AlternativePlay.Logger.Info($"No need to transform: {this.beatmapLevel.songName} for One Color as it is already a One Saber map");
                 return false;
             }
 
-            if (serializedName == NoArrowsModeName && AreOnlyNoArrowsOptionsSelected())
+            if (characteristic == BeatmapCharacteristic.NoArrows && AreOnlyNoArrowsOptionsSelected())
             {
                 AlternativePlay.Logger.Info($"No need to transform: {this.beatmapLevel.songName} to No Arrows as it's already a No Arrows map");
                 return false;
