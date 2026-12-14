@@ -59,7 +59,7 @@ namespace AlternativePlay.UI
 
         private string currentIcon;
         [UIValue(nameof(CurrentIcon))]
-        public string CurrentIcon { get => this.currentIcon; set { this.currentIcon = value; this.NotifyPropertyChanged(nameof(this.CurrentIcon)); } }
+        public string CurrentIcon { get => String.IsNullOrWhiteSpace(this.currentIcon) ? IconNames.Empty : this.currentIcon; set { this.currentIcon = value; this.NotifyPropertyChanged(nameof(this.CurrentIcon)); } }
 
         private string currentSerial;
         [UIValue(nameof(CurrentSerial))]

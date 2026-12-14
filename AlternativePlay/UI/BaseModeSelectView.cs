@@ -69,7 +69,7 @@ namespace AlternativePlay.UI
         // Text Displays for the Main View
         protected string leftTrackerIcon;
         [UIValue(nameof(LeftTrackerIcon))]
-        public string LeftTrackerIcon { get => this.leftTrackerIcon; set { this.leftTrackerIcon = value; this.NotifyPropertyChanged(nameof(this.LeftTrackerIcon)); } }
+        public string LeftTrackerIcon { get => this.leftTrackerIcon ?? IconNames.BeatSaber; set { this.leftTrackerIcon = value; this.NotifyPropertyChanged(nameof(this.LeftTrackerIcon)); } }
 
         protected string leftTrackerSerial;
         [UIValue(nameof(LeftTrackerSerial))]
@@ -81,7 +81,7 @@ namespace AlternativePlay.UI
 
         protected string rightTrackerIcon;
         [UIValue(nameof(RightTrackerIcon))]
-        public string RightTrackerIcon { get => this.rightTrackerIcon; set { this.rightTrackerIcon = value; this.NotifyPropertyChanged(nameof(this.RightTrackerIcon)); } }
+        public string RightTrackerIcon { get => this.rightTrackerIcon ?? IconNames.BeatSaber; set { this.rightTrackerIcon = value; this.NotifyPropertyChanged(nameof(this.RightTrackerIcon)); } }
 
         protected string rightTrackerSerial;
         [UIValue(nameof(RightTrackerSerial))]
@@ -116,6 +116,7 @@ namespace AlternativePlay.UI
         {
             this.settings.LeftTracker = new TrackerConfigData();
             this.configuration.SaveConfiguration();
+            this.LeftTrackerIcon = IconNames.BeatSaber;
             this.LeftTrackerSerial = TrackerConfigData.NoTrackerText;
             this.LeftTrackerHoverHint = TrackerConfigData.NoTrackerHoverHint;
         }
@@ -125,6 +126,7 @@ namespace AlternativePlay.UI
         {
             this.settings.RightTracker = new TrackerConfigData();
             this.configuration.SaveConfiguration();
+            this.RightTrackerIcon = IconNames.BeatSaber;
             this.RightTrackerSerial = TrackerConfigData.NoTrackerText;
             this.RightTrackerHoverHint = TrackerConfigData.NoTrackerHoverHint;
         }
@@ -137,11 +139,11 @@ namespace AlternativePlay.UI
             bool isLeftEmpty = String.IsNullOrWhiteSpace(this.settings.LeftTracker.Serial);
             bool isRightEmpty = String.IsNullOrWhiteSpace(this.settings.RightTracker.Serial);
 
-            this.LeftTrackerIcon = isLeftEmpty ? IconNames.BeatSaber : this.settings.LeftTracker.Icon;
+            this.LeftTrackerIcon = isLeftEmpty ? IconNames.BeatSaber : this.settings.LeftTracker.Icon ?? IconNames.Tracker;
             this.LeftTrackerSerial = isLeftEmpty ? TrackerConfigData.NoTrackerText : this.settings.LeftTracker.Serial;
             this.LeftTrackerHoverHint = isLeftEmpty ? TrackerConfigData.NoTrackerHoverHint : this.settings.LeftTracker.FullName;
 
-            this.RightTrackerIcon = isRightEmpty ? IconNames.BeatSaber : this.settings.RightTracker.Icon;
+            this.RightTrackerIcon = isRightEmpty ? IconNames.BeatSaber : this.settings.RightTracker.Icon ?? IconNames.Tracker;
             this.RightTrackerSerial = isRightEmpty ? TrackerConfigData.NoTrackerText : this.settings.RightTracker.Serial;
             this.RightTrackerHoverHint = isRightEmpty ? TrackerConfigData.NoTrackerHoverHint : this.settings.RightTracker.FullName;
         }
